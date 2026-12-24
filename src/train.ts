@@ -1,43 +1,78 @@
 console.log("======== train.ts is running ========= ");
-console.log("[9] - MITASK M >>>\n");
+console.log("[10] - MITASK N >>>\n");
 
 // Masalani izohi:
-// Shunday function yozing, u raqamlardan tashkil topgan array qabul qilsin va array ichidagi har bir raqam uchun
-// raqamni o'zi hamda o'sha raqamni kvadratidan tashkil topgan object hosil qilib,
-// hosil bo'lgan objectlarni array ichida qaytarsin.
-// MASALAN: getSquareNumbers([1, 2, 3]) return [{number: 1, square: 1}, {number: 2, square: 4}, {number: 3, square: 9}];
+// Shunday function yozing, u string qabul qilsin va string palindrom ya'ni to'g'ri o'qilganda ham,
+// orqasidan o'qilganda ham bir xil o'qiladigan so'z ekanligini aniqlab boolean qiymat qaytarsin.
+// MASALAN: palindromCheck("dad") return true;  palindromCheck("son") return false;
 
-// ====== Masalani yechimi ========
+// ======= masalani yechimi =========
 
-// har bir object qanday ko'rinishda bo'lishini belgilaymiz
-// TS documentationda interface orniga type ham ishlatsa bolar ekan. lekin men darsdagi bilan bir xil usulda 
-// interface ishlatdim
-interface SquareNumber {
-    number: number;
-    square: number;
+// boshida looplar bilan harakat qilib kordim lekin ozgina tushunarsiz bolib qoldi
+// keyin oldingi TASK E dagi usul esimga tushdi.
+
+function palindromCheck(a: string): boolean {
+    // boshida berilgan input stringni kichkina harflarga aylantirib olish kerak
+    const word: string = a.toLowerCase();
+
+    // sozni teskari qilamiz (TASK E da qollanilgan usul)
+    const reversed: string = word.split("").reverse().join("");
+
+    // asl soz va teskari sozni solishtiramiz
+    return word === reversed;
 }
 
-function getSquareNumbers(a: number[]): SquareNumber[] {
-    // bu yerda input a parametri faqat numberlardan iborat bolishi kerak
-    // va function SquareNumber objectlaridan iborat array qaytaishi kerak
-    const result: SquareNumber[] = [];
+const result1 = palindromCheck("dad");
+console.log('result of ("dad") is >> ', result1);
 
-    for (let i = 0; i < a.length; i++) {
-        // raqam va uning kvadratidan object yasab, natijaga qoshamiz
-        result.push({ number: a[i], square: a[i] * a[i] });
-    }
+const result2 = palindromCheck("son");
+console.log('result of ("son") is >> ', result2);
 
-    return result;
-}
+const result3 = palindromCheck("Kayak");
+console.log('result of ("Kayak") is >> ', result3);
 
-const result1 = getSquareNumbers([1, 2, 3]);
-console.log("result of ([1, 2, 3]) is >> ", result1);
+const result4 = palindromCheck("level");
+console.log('result of ("level") is >> ', result4);
 
-const result2 = getSquareNumbers([4, 5]);
-console.log("result of ([4, 5]) is >> ", result2);
+// console.log("[9] - MITASK M >>>\n");
 
-const result3 = getSquareNumbers([-6, -7]);
-console.log("result of ([-6, -7]) is >> ", result3);
+// // Masalani izohi:
+// // Shunday function yozing, u raqamlardan tashkil topgan array qabul qilsin va array ichidagi har bir raqam uchun
+// // raqamni o'zi hamda o'sha raqamni kvadratidan tashkil topgan object hosil qilib,
+// // hosil bo'lgan objectlarni array ichida qaytarsin.
+// // MASALAN: getSquareNumbers([1, 2, 3]) return [{number: 1, square: 1}, {number: 2, square: 4}, {number: 3, square: 9}];
+
+// // ====== Masalani yechimi ========
+
+// // har bir object qanday ko'rinishda bo'lishini belgilaymiz
+// // TS documentationda interface orniga type ham ishlatsa bolar ekan. lekin men darsdagi bilan bir xil usulda 
+// // interface ishlatdim
+// interface SquareNumber {
+//     number: number;
+//     square: number;
+// }
+
+// function getSquareNumbers(a: number[]): SquareNumber[] {
+//     // bu yerda input a parametri faqat numberlardan iborat bolishi kerak
+//     // va function SquareNumber objectlaridan iborat array qaytaishi kerak
+//     const result: SquareNumber[] = [];
+
+//     for (let i = 0; i < a.length; i++) {
+//         // raqam va uning kvadratidan object yasab, natijaga qoshamiz
+//         result.push({ number: a[i], square: a[i] * a[i] });
+//     }
+
+//     return result;
+// }
+
+// const result1 = getSquareNumbers([1, 2, 3]);
+// console.log("result of ([1, 2, 3]) is >> ", result1);
+
+// const result2 = getSquareNumbers([4, 5]);
+// console.log("result of ([4, 5]) is >> ", result2);
+
+// const result3 = getSquareNumbers([-6, -7]);
+// console.log("result of ([-6, -7]) is >> ", result3);
 
 
 // console.log("[8] - MITASK L >>>\n");
