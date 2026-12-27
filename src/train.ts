@@ -1,38 +1,53 @@
 console.log("======== train.ts is running ========= ");
-console.log("[10] - MITASK N >>>\n");
 
-// Masalani izohi:
-// Shunday function yozing, u string qabul qilsin va string palindrom ya'ni to'g'ri o'qilganda ham,
-// orqasidan o'qilganda ham bir xil o'qiladigan so'z ekanligini aniqlab boolean qiymat qaytarsin.
-// MASALAN: palindromCheck("dad") return true;  palindromCheck("son") return false;
 
-// ======= masalani yechimi =========
 
-// boshida looplar bilan harakat qilib kordim lekin ozgina tushunarsiz bolib qoldi
-// keyin oldingi TASK E dagi usul esimga tushdi.
+/* Project Standards:
+  - Logging standards
+  - Naming standards:
+      function, method, variable => CAMEL      goHome
+      class => PASCAL                          MemberService
+      folder => KEBAB
+      css => SNAKE                             button_style
+  - Error handling
 
-function palindromCheck(a: string): boolean {
-    // boshida berilgan input stringni kichkina harflarga aylantirib olish kerak
-    const word: string = a.toLowerCase();
+*/
 
-    // sozni teskari qilamiz (TASK E da qollanilgan usul)
-    const reversed: string = word.split("").reverse().join("");
 
-    // asl soz va teskari sozni solishtiramiz
-    return word === reversed;
-}
+// console.log("[10] - MITASK N >>>\n");
 
-const result1 = palindromCheck("dad");
-console.log('result of ("dad") is >> ', result1);
+// // Masalani izohi:
+// // Shunday function yozing, u string qabul qilsin va string palindrom ya'ni to'g'ri o'qilganda ham,
+// // orqasidan o'qilganda ham bir xil o'qiladigan so'z ekanligini aniqlab boolean qiymat qaytarsin.
+// // MASALAN: palindromCheck("dad") return true;  palindromCheck("son") return false;
 
-const result2 = palindromCheck("son");
-console.log('result of ("son") is >> ', result2);
+// // ======= masalani yechimi =========
 
-const result3 = palindromCheck("Kayak");
-console.log('result of ("Kayak") is >> ', result3);
+// // boshida looplar bilan harakat qilib kordim lekin ozgina tushunarsiz bolib qoldi
+// // keyin oldingi TASK E dagi usul esimga tushdi.
 
-const result4 = palindromCheck("level");
-console.log('result of ("level") is >> ', result4);
+// function palindromCheck(a: string): boolean {
+//     // boshida berilgan input stringni kichkina harflarga aylantirib olish kerak
+//     const word: string = a.toLowerCase();
+
+//     // sozni teskari qilamiz (TASK E da qollanilgan usul)
+//     const reversed: string = word.split("").reverse().join("");
+
+//     // asl soz va teskari sozni solishtiramiz
+//     return word === reversed;
+// }
+
+// const result1 = palindromCheck("dad");
+// console.log('result of ("dad") is >> ', result1);
+
+// const result2 = palindromCheck("son");
+// console.log('result of ("son") is >> ', result2);
+
+// const result3 = palindromCheck("Kayak");
+// console.log('result of ("Kayak") is >> ', result3);
+
+// const result4 = palindromCheck("level");
+// console.log('result of ("level") is >> ', result4);
 
 // console.log("[9] - MITASK M >>>\n");
 
