@@ -55,6 +55,8 @@ class MemberService {
             input.memberPassword,
             member.memberPassword
         );
+        console.log("input.memberPassword: ", input.memberPassword);
+        console.log("member.memberPassword: ", member.memberPassword);
 
 
         // const isMatch = input.memberPassword === member.memberPassword;

@@ -1,38 +1,63 @@
 console.log("======== train.ts is running ========= ");
 
-console.log("[11] - MITASK O >>>\n");
+console.log("[12] - MITASK P >>>\n");
 
 // Masalani izohi:
-// Shunday function yozing, u har xil qiymatlardan iborat array qabul qilsin va
-// array ichidagi sonlar yig'indisini hisoblab qaytarsin.
-// Nested (object yoki array ichidagi) va type'i number bo'lmagan qiymatlar hisoblanmaydi.
-// MASALAN: calculateSumOfNumbers([10, "10", {son: 10}, true, 35]) return 45;
+// Parametr sifatida yagona object qabul qiladigan function yozing.
+// Qabul qilingan objectni nested array sifatida convert qilib qaytarsin.
+// MASALAN: objectToArray({a: 10, b: 20}) return [['a', 10], ['b', 20]];
 
 // ====== Masalani yechimi ========
-// har bir elementning type ini tekshiramiz va faqat number bolsagina  yigindiga qo'shamiz
+// objectdagi har bir key: value juftligi alohida kichik array boladi 
+// va ularning hammasi bitta katta array ichiga yigamiz
 
-function calculateSumOfNumbers(arr: unknown[]): number {
-    let sum: number = 0;
-
-    // array elementlarini birma-bir korib chiqib
-    for (const item of arr) {
-        // faqat typei number bolganlarini qo'shamiz
-        if (typeof item === "number") {
-            sum += item;
-        }
-    }
-
-    return sum;
+function objectToArray(obj: {}) {
+    // inputdagi har bir key va valueni -> [key, value] juftligiga aylantiradi
+    return Object.entries(obj);
 }
 
-const result1 = calculateSumOfNumbers([10, "10", { son: 10 }, true, 35]);
-console.log('result of ([10, "10", {son: 10}, true, 35]) is >> ', result1);
+const result1 = objectToArray({ a: 10, b: 20 });
+console.log("result of ({a: 10, b: 20}) is >> ", result1);
 
-const result2 = calculateSumOfNumbers([5, [10, 20], -3, 2.5]);
-console.log("result of ([5, [10, 20], -3, 2.5]) is >> ", result2);
+const result2 = objectToArray({ x: { y: 1 }, z: [2, 3] });
+console.log("result of ({x: {y: 1}, z: [2, 3]}) is >> ", result2);
 
-const result3 = calculateSumOfNumbers(["5", false, null, undefined]);
-console.log('result of (["5", false, null, undefined]) is >> ', result3);
+
+
+
+// console.log("[11] - MITASK O >>>\n");
+
+// // Masalani izohi:
+// // Shunday function yozing, u har xil qiymatlardan iborat array qabul qilsin va
+// // array ichidagi sonlar yig'indisini hisoblab qaytarsin.
+// // Nested (object yoki array ichidagi) va type'i number bo'lmagan qiymatlar hisoblanmaydi.
+// // MASALAN: calculateSumOfNumbers([10, "10", {son: 10}, true, 35]) return 45;
+
+// // ====== Masalani yechimi ========
+// // har bir elementning type ini tekshiramiz va faqat number bolsagina  yigindiga qo'shamiz
+
+// function calculateSumOfNumbers(arr: unknown[]): number {
+//     let sum: number = 0;
+
+//     // array elementlarini birma-bir korib chiqib
+//     for (const item of arr) {
+//         // faqat typei number bolganlarini qo'shamiz
+//         if (typeof item === "number") {
+//             sum += item;
+//         }
+//     }
+
+//     return sum;
+// }
+
+// const result1 = calculateSumOfNumbers([10, "10", { son: 10 }, true, 35]);
+// console.log('result of ([10, "10", {son: 10}, true, 35]) is >> ', result1);
+
+// const result2 = calculateSumOfNumbers([5, [10, 20], -3, 2.5]);
+// console.log("result of ([5, [10, 20], -3, 2.5]) is >> ", result2);
+
+// const result3 = calculateSumOfNumbers(["5", false, null, undefined]);
+// console.log('result of (["5", false, null, undefined]) is >> ', result3);
 
 
 
