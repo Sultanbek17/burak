@@ -9,10 +9,11 @@ routerAdmin
     .post("/login", restaurantController.processLogin);
 routerAdmin
     .get("/signup", restaurantController.getSignup)
+    // restaurantController objectimizdagi processSignup methodiga jonatadi
     .post("/signup", restaurantController.processSignup);
 
 // Product
 
 // User
 
-export default routerAdmin; 
+export default routerAdmin;

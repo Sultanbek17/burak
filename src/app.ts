@@ -8,14 +8,15 @@ import { MORGAN_FORMAT } from "./libs/config";
 //// 1 - ENTRANCE ////
 const app = express();
 // console.log("__dirname:", __dirname);
-app.use(express.static(path.join(__dirname, "public")));
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-app.use(morgan(MORGAN_FORMAT));
+app.use(express.static(path.join(__dirname, "public")));  // Middleware DP - publicni ochiqlayabdi
+app.use(express.urlencoded({ extended: true }));   // Middleware DP - Tr API support
+app.use(express.json());                           // Middleware DP - REST API support
+app.use(morgan(MORGAN_FORMAT));                    // Middleware DP - Logging jarayonini tashkillaydi
 
 //// 2 - SESSIONS ////
 
 //// 3 - VIEWS ////
+// Backendta HTML(Frontendni) ni qurib beradi.
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
