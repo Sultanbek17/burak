@@ -1,17 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
+<%- include('includes/header') %>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <body>
+        <h1>ADMIN page</h1>
+        <section class="card" style="max-width: 320px">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRldiMHEqjVRczS5ChQT4PYYeIeILjWNA8xXfmI8KZH3xH8luA7OjlKaMgR&s=10"
+                class="card-img-top" alt="...">
+            <div class="card-body">
+                <h4 class="card-title">Card title</h4>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                    card’s
+                    content.</p>
+                <a href="#" class="btn-solid theme-primary">Go somewhere</a>
+            </div>
+        </section>
 
-    <link rel="stylesheet" href="/css/main.css">
-    <script src="/js/main.js"></script>
-</head>
+        <button type="button" class="theme-primary btn-solid btn-styled">
+            Click me
+        </button>
 
-<body>
-    <div>TEST home page</div>
-</body>
+        <button type="button" class="theme-primary btn-solid btn-styled">
+            <svg class="bi me-1" width="16" height="16" aria-hidden="true">
+                <use href="#arrow-left" />
+            </svg>
+            With left icon
+        </button>
 
-</html>
+        <button type="button" class="theme-primary btn-solid btn-styled">With right icon
+            <svg class="bi ms-1" width="16" height="16" aria-hidden="true">
+                <use href="#arrow-right" />
+            </svg>
+        </button>
+
+        <button type="button" class="btn-icon theme-primary btn-solid btn-styled" aria-label="Icon only">
+            <svg class="bi" width="16" height="16" aria-hidden="true">
+                <use href="#plus-lg" />
+            </svg>
+        </button>
+
+        <span class="chip">Basic chip</span>
+
+        <span class="chip">
+            <img src="https://github.com/mdo.png" class="chip-img" width="16" height="16" alt="">
+            With avatar
+        </span>
+
+        <span class="chip">
+            <span class="chip-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+                </svg>
+            </span>
+            With icon
+        </span>
+
+        <span class="chip">
+            Dismissible
+            <button type="button" class="chip-dismiss" aria-label="Remove">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="4" y1="4" x2="12" y2="12" />
+                    <line x1="12" y1="4" x2="4" y2="12" />
+                </svg>
+            </button>
+        </span>
+    </body>
+
+
+
+    <%- include('includes/header') %>
