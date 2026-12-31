@@ -9,7 +9,7 @@ const restaurantController: T = {};
 restaurantController.goHome = (req: Request, res: Response) => {
     try {
         console.log("goHome");
-        res.send("Home page");
+        res.render("home");  // goes to views -> home.ejs
         // send | json | redirect | end | render
     } catch (err) {
         console.log("Error goHome:", err);
@@ -19,7 +19,7 @@ restaurantController.goHome = (req: Request, res: Response) => {
 restaurantController.getLogin = (req: Request, res: Response) => {
     try {
         console.log("getLogin");
-        res.send("Login page");
+        res.render("login");  // goes to views -> login.ejs
     } catch (err) {
         console.log("Error Login:", err);
     }
@@ -28,7 +28,7 @@ restaurantController.getLogin = (req: Request, res: Response) => {
 restaurantController.getSignup = (req: Request, res: Response) => {
     try {
         console.log("getSignup");
-        res.send("Signup page");
+        res.render("signup");  // goes to views -> signup.ejs
     } catch (err) {
         console.log("Error Signup:", err);
     }
