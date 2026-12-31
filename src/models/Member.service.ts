@@ -10,8 +10,51 @@ class MemberService {
     constructor() {
         this.memberModel = MemberModel;
     }
+    // ***********   SPA   ******************
 
-    // DEFINE
+    public async signup(input: MemberInput): Promise<Member> {
+        // Salting hackers
+        console.log("before:", input.memberPassword);
+        const salt = await bcrypt.genSalt();
+
+        input.memberPassword = await bcrypt.hash(input.memberPassword, salt);
+        console.log("after:", input.memberPassword);
+
+        try {
+            const result = await this.memberModel.create(input);
+            result.memberPassword = "";
+            return result.toJSON();
+        } catch (err) {
+            console.error("Error, model:signup", err);
+            throw new Errors(HttpCode.BAD_REQUEST, Message.USED_NICK_PHONE);
+        }
+    }
+
+    public async login(input: LoginInput): Promise<Member> {
+        // TODO consider member status later
+        const member = await this.memberModel
+            .findOne(
+                { memberNick: input.memberNick },     // FILTER
+                { memberNick: 1, memberPassword: 1 }  // PROJECTION (majburlash)
+                // bu databasedan maxviy majburiy malumotlarni chaqirib olish
+            )
+            .exec();
+        if (!member) throw new Errors(HttpCode.NOT_FOUND, Message.NO_MEMBER_NICK);
+
+        const isMatch = await bcrypt.compare(
+            input.memberPassword,
+            member.memberPassword
+        );
+        console.log("input.memberPassword: ", input.memberPassword);
+        console.log("member.memberPassword: ", member.memberPassword);
+
+        if (!isMatch) {
+            throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
+        }
+        return await this.memberModel.findById(member._id).lean().exec();
+    }
+
+    // ***********   BSSR   ******************
     public async processSignup(input: MemberInput): Promise<Member> {
         console.log("3 - +++ MemberServiceModel ishladi +++");
 
@@ -44,8 +87,8 @@ class MemberService {
     public async processLogin(input: LoginInput): Promise<Member> {
         const member = await this.memberModel
             .findOne(
-                { memberNick: input.memberNick },
-                { memberNick: 1, memberPassword: 1 }
+                { memberNick: input.memberNick },     // FILTER
+                { memberNick: 1, memberPassword: 1 }  // PROJECTION (majburlash)
                 // bu databasedan maxviy malumotlarni chaqirib olish
             )
             .exec();

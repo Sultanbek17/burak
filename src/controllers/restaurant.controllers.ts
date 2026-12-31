@@ -34,22 +34,6 @@ restaurantController.getSignup = (req: Request, res: Response) => {
     }
 };
 
-restaurantController.processLogin = async (req: Request, res: Response) => {
-    try {
-        console.log("processLogin");
-        console.log("req.body: ", req.body);
-        const input: LoginInput = req.body;
-
-        const memberService = new MemberService();
-        const result = await memberService.processLogin(input);
-
-        res.send(result);
-    } catch (err) {
-        console.log("Error processLogin:", err);
-        res.send(err);
-    }
-};
-
 // DEFINE
 restaurantController.processSignup = async (req: Request, res: Response) => {
     // agar biz bu yerda TRY va CATCH ni ishlatmasak, error sodir bolgan paytta backend buzilib ketadi
@@ -72,6 +56,7 @@ restaurantController.processSignup = async (req: Request, res: Response) => {
         // unga yuqoridagi newMember ni argument sifatida pass qilib,
         // natijani kutib resultga tenglayabmiz
         const result = await memberService.processSignup(newMember); // CALL
+        // SESSIONS
 
         console.log("6");
         res.send(result);
@@ -81,5 +66,25 @@ restaurantController.processSignup = async (req: Request, res: Response) => {
         res.send(err);
     }
 };
+
+restaurantController.processLogin = async (req: Request, res: Response) => {
+    try {
+        console.log("processLogin");
+        console.log("req.body: ", req.body);
+        const input: LoginInput = req.body;
+
+        const memberService = new MemberService();
+        const result = await memberService.processLogin(input);
+        // SESSIONS
+
+
+        res.send(result);
+    } catch (err) {
+        console.log("Error processLogin:", err);
+        res.send(err);
+    }
+};
+
+
 
 export default restaurantController;
