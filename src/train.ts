@@ -1,26 +1,55 @@
 console.log("======== train.ts is running ========= ");
 
-console.log("[12] - MITASK P >>>\n");
+console.log("[13] - MITASK Q >>>\n");
 
 // Masalani izohi:
-// Parametr sifatida yagona object qabul qiladigan function yozing.
-// Qabul qilingan objectni nested array sifatida convert qilib qaytarsin.
-// MASALAN: objectToArray({a: 10, b: 20}) return [['a', 10], ['b', 20]];
+// Shunday function yozing, u 2 ta parametrga ega bo'lib
+// birinchisi object, ikkinchisi string bo'lsin.
+// Agar qabul qilinayotgan ikkinchi string, objectning
+// biror bir propertysiga mos kelsa, 'true', aks holda mos kelmasa 'false' qaytarsin.
+
+// MASALAN: hasProperty({ name: "BMW", model: "M3" }, "model"); return true;
+// Ushbu misolda, 'model' string, objectning propertysiga mos kelganligi uchun 'true' natijani qaytarmoqda
 
 // ====== Masalani yechimi ========
-// objectdagi har bir key: value juftligi alohida kichik array boladi 
-// va ularning hammasi bitta katta array ichiga yigamiz
+// birinchi objectning barcha keylarini array qilib olamiz
+// va shu array ichida berilgan string bor yoqligini tekshiramiz
 
-function objectToArray(obj: {}) {
-    // inputdagi har bir key va valueni -> [key, value] juftligiga aylantiradi
-    return Object.entries(obj);
+function hasProperty(obj: {}, property: string): boolean {
+    return Object.keys(obj).includes(property);
 }
 
-const result1 = objectToArray({ a: 10, b: 20 });
-console.log("result of ({a: 10, b: 20}) is >> ", result1);
+const result1 = hasProperty({ name: "BMW", model: "M3" }, "model");
+console.log('result of ({name: "BMW", model: "M3"}, "model") is >> ', result1);
 
-const result2 = objectToArray({ x: { y: 1 }, z: [2, 3] });
-console.log("result of ({x: {y: 1}, z: [2, 3]}) is >> ", result2);
+const result2 = hasProperty({ name: "BMW", model: "M3" }, "year");
+console.log('result of ({name: "BMW", model: "M3"}, "year") is >> ', result2);
+
+const result3 = hasProperty({ name: "BMW", model: "M3" }, "M3");
+console.log('result of ({name: "BMW", model: "M3"}, "M3") is >> ', result3);
+
+
+// console.log("[12] - MITASK P >>>\n");
+
+// // Masalani izohi:
+// // Parametr sifatida yagona object qabul qiladigan function yozing.
+// // Qabul qilingan objectni nested array sifatida convert qilib qaytarsin.
+// // MASALAN: objectToArray({a: 10, b: 20}) return [['a', 10], ['b', 20]];
+
+// // ====== Masalani yechimi ========
+// // objectdagi har bir key: value juftligi alohida kichik array boladi 
+// // va ularning hammasi bitta katta array ichiga yigamiz
+
+// function objectToArray(obj: {}) {
+//     // inputdagi har bir key va valueni -> [key, value] juftligiga aylantiradi
+//     return Object.entries(obj);
+// }
+
+// const result1 = objectToArray({ a: 10, b: 20 });
+// console.log("result of ({a: 10, b: 20}) is >> ", result1);
+
+// const result2 = objectToArray({ x: { y: 1 }, z: [2, 3] });
+// console.log("result of ({x: {y: 1}, z: [2, 3]}) is >> ", result2);
 
 
 
